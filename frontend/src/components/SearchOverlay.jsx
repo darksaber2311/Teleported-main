@@ -2,9 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiSearch, FiX, FiArrowRight } from 'react-icons/fi';
-import axios from 'axios';
-
-const API = 'http://localhost:5000/api';
+import api from '../api/axios';
 
 const categoryEmoji = {
   mountain:'🏔️', beach:'🏖️', hillstation:'⛰️', monument:'🏛️',
@@ -20,7 +18,7 @@ export default function SearchOverlay({ onClose, onSelectPlace }) {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    axios.get(`${API}/places/popular`).then(r => setPopular(r.data)).catch(() => {});
+    api.get('/places/popular').then(r => setPopular(r.data)).catch(() => {});
     setTimeout(() => inputRef.current?.focus(), 100);
   }, []);
 
@@ -29,7 +27,7 @@ export default function SearchOverlay({ onClose, onSelectPlace }) {
     const t = setTimeout(async () => {
       setLoading(true);
       try {
-        const { data } = await axios.get(`${API}/places/search?q=${query}`);
+        const { data } = await api.get(`/places/search?q=${query}`);
         setSuggestions(data);
       } catch { setSuggestions([]); }
       finally { setLoading(false); }

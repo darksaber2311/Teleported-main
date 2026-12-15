@@ -1,7 +1,36 @@
-backend/node_modules/
-frontend/node_modules/
+# Dependencies
+node_modules/
 
+# Environment variables
+.env
+.env.*
 *.env
-*.log
+!.env.example
 
+# Build outputs & coverage
+frontend/build/
+backend/build/
+dist/
+coverage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local database backups & dumps
+dump/
+*.dump
+*.bak
+*.sql
+*.bson
+*.archive
+
+# Temporary log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Uncommitted local assets
 frontend/src/assets/

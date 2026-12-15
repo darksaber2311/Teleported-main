@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React, { useState } from "react";
+import api from "../api/axios";
 
 const SearchBar = ({ onSelectPlace }) => {
   const [query, setQuery] = useState("");
@@ -12,8 +12,8 @@ const SearchBar = ({ onSelectPlace }) => {
     console.log("Typing:", value);
 
     if (value.length > 1) {
-      const res = await axios.get(
-        `http://localhost:5000/api/places/search?q=${value}`
+      const res = await api.get(
+        `/places/search?q=${value}`
       );
       setSuggestions(res.data);
     } else {

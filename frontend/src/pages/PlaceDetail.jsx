@@ -3,14 +3,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiArrowLeft, FiHeart, FiCheck, FiNavigation, FiCalendar, FiMap } from 'react-icons/fi';
 import Calendar from 'react-calendar';
-import axios from 'axios';
+import api from '../api/axios';
 import { toast } from 'react-toastify';
 import { usePlaces } from '../context/PlacesContext';
 import Navbar from '../components/Navbar';
 import { AnimatePresence } from 'framer-motion';
 import ProfileSidebar from '../components/ProfileSidebar';
-
-const API = 'http://localhost:5000/api';
 
 export default function PlaceDetail() {
   const { id } = useParams();
@@ -30,8 +28,8 @@ export default function PlaceDetail() {
   }, []);
 
   useEffect(() => {
-    axios.get(`${API}/places/${id}`).then(r => setPlace(r.data)).catch(() => navigate('/home'));
-    axios.get(`${API}/user/profile`).then(r => {
+    api.get(`/places/${id}`).then(r => setPlace(r.data)).catch(() => navigate('/home'));
+    api.get('/user/profile').then(r => {
       const saved = r.data.notes?.[id];
       if (saved) setNotes(saved);
     }).catch(() => { });
@@ -46,7 +44,7 @@ export default function PlaceDetail() {
     setNotes(val);
     clearTimeout(saveTimer);
     setSaveTimer(setTimeout(() => {
-      axios.put(`${API}/user/notes/${id}`, { notes: val }).catch(() => { });
+      api.put(`/user/notes/${id}`, { notes: val }).catch(() => { });
     }, 900));
   };
 

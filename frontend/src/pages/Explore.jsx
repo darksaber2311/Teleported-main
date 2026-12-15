@@ -2,13 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiHeart } from 'react-icons/fi';
-import axios from 'axios';
+import api from '../api/axios';
 import { toast } from 'react-toastify';
 import Navbar from '../components/Navbar';
 import ProfileSidebar from '../components/ProfileSidebar';
 import { usePlaces } from '../context/PlacesContext';
-
-const API = 'http://localhost:5000/api';
 
 const FILTERS = [
   { key: 'all', label: 'All', emoji: '🌏' },
@@ -38,7 +36,7 @@ export default function Explore() {
   }, []);
 
   useEffect(() => {
-    axios.get(`${API}/places/all`).then(r => setAll(r.data)).catch(() => { });
+    api.get('/places/all').then(r => setAll(r.data)).catch(() => { });
   }, []);
 
   const displayed = filter === 'all' ? all : all.filter(p => p.category === filter);

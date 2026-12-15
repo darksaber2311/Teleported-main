@@ -5,9 +5,7 @@ import MapView from '../components/MapView';
 import Navbar from '../components/Navbar';
 import FloatingCard from '../components/FloatingCard';
 import ProfileSidebar from '../components/ProfileSidebar';
-import axios from 'axios';
-
-const API = 'http://localhost:5000/api';
+import api from '../api/axios';
 
 export default function Home() {
   const [selectedPlace, setSelectedPlace] = useState(null);
@@ -20,7 +18,7 @@ export default function Home() {
     const params = new URLSearchParams(location.search);
     const placeId = params.get('place');
     if (placeId) {
-      axios.get(`${API}/places/${placeId}`)
+      api.get(`/places/${placeId}`)
         .then(r => setSelectedPlace(r.data))
         .catch(() => {});
     }

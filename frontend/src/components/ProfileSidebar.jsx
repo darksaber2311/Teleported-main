@@ -5,7 +5,7 @@ import { FiLogOut, FiMoon, FiSun, FiEdit2 } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { usePlaces } from '../context/PlacesContext';
-import axios from 'axios';
+import api from '../api/axios';
 import { toast } from 'react-toastify';
 
 export default function ProfileSidebar({ onClose }) {
@@ -21,7 +21,7 @@ export default function ProfileSidebar({ onClose }) {
 
   const handleDarkToggle = async () => {
     toggle();
-    try { await axios.put('http://localhost:5000/api/user/profile', { darkMode: !dark }); } catch {}
+    try { await api.put('/user/profile', { darkMode: !dark }); } catch {}
   };
 
   const handleAvatarChange = (e) => {
@@ -32,7 +32,7 @@ export default function ProfileSidebar({ onClose }) {
       const base64 = ev.target.result;
       try {
         updateUser({ profilePic: base64 });
-        await axios.put('http://localhost:5000/api/user/profile', { profilePic: base64 });
+        await api.put('/user/profile', { profilePic: base64 });
         toast.success('Profile picture updated!');
       } catch { toast.error('Failed to update picture'); }
     };

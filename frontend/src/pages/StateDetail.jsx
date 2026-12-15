@@ -2,13 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowLeft } from 'react-icons/fi';
-import axios from 'axios';
+import api from '../api/axios';
 import Navbar from '../components/Navbar';
 import ProfileSidebar from '../components/ProfileSidebar';
 import { usePlaces } from '../context/PlacesContext';
 import { toast } from 'react-toastify';
-
-const API = 'http://localhost:5000/api';
 
 const categoryEmoji = {
   mountain: '🏔️', beach: '🏖️', hillstation: '⛰️', monument: '🏛️',
@@ -45,7 +43,7 @@ export default function StateDetail() {
   }, []);
 
   useEffect(() => {
-    axios.get(`${API}/places/state/${encodeURIComponent(stateName)}`).then(r => setPlaces(r.data)).catch(() => { });
+    api.get(`/places/state/${encodeURIComponent(stateName)}`).then(r => setPlaces(r.data)).catch(() => { });
   }, [stateName]);
 
   return (

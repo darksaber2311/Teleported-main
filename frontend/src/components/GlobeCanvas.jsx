@@ -116,10 +116,7 @@ export default function GlobeCanvas() {
       ctx.restore();
     };
 
-    let last = 0;
     const draw = (t) => {
-      const dt = t - last;
-      last = t;
       angle += 0.0015;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);

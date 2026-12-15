@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiEye, FiEyeOff, FiCheck, FiX } from 'react-icons/fi';
-import axios from 'axios';
+import api from '../api/axios';
 import { toast } from 'react-toastify';
 import { useAuth } from '../context/AuthContext';
 
@@ -39,7 +39,7 @@ export default function Signup() {
     if (form.password !== form.confirm) return setError('Passwords do not match');
     try {
       setLoading(true);
-      const { data } = await axios.post('http://localhost:5000/api/auth/signup', {
+      const { data } = await api.post('/auth/signup', {
         username: form.username,
         email: form.email,
         password: form.password,
