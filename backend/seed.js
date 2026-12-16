@@ -2,6 +2,58 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const Place = require('./models/Place');
 
+const ALLOWED_LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
+
+function validateSeedSafety() {
+  const nodeEnv = (process.env.NODE_ENV || '').trim().toLowerCase();
+  if (nodeEnv === 'production') {
+    throw new Error('Blocked: seed.js cannot run when NODE_ENV is set to "production".');
+  }
+
+  const mongoUri = (process.env.MONGO_URI || '').trim();
+  if (!mongoUri) {
+    throw new Error('Blocked: MONGO_URI is missing or empty.');
+  }
+
+  if (/^mongodb\+srv:/i.test(mongoUri)) {
+    throw new Error('Blocked: mongodb+srv:// URIs (such as MongoDB Atlas) are prohibited for seeding.');
+  }
+
+  let parsed;
+  try {
+    parsed = new URL(mongoUri);
+  } catch {
+    throw new Error('Blocked: MONGO_URI is not a valid URI.');
+  }
+
+  if (parsed.protocol !== 'mongodb:') {
+    throw new Error(`Blocked: unsupported protocol "${parsed.protocol}". Only standard "mongodb://" is allowed.`);
+  }
+
+  const authority = mongoUri.slice('mongodb://'.length).split(/[/?#]/)[0];
+  if (authority.includes(',')) {
+    throw new Error('Blocked: multi-host connection strings are not allowed for local seeding.');
+  }
+
+  const hostname = (parsed.hostname || '').toLowerCase();
+  if (!ALLOWED_LOCAL_HOSTS.has(hostname)) {
+    throw new Error(`Blocked: host "${hostname || '(empty)'}" is not local. Only localhost or 127.0.0.1 is allowed.`);
+  }
+
+  const dbName = parsed.pathname.replace(/^\/+/, '').split('/')[0];
+  if (!dbName) {
+    throw new Error('Blocked: MONGO_URI must explicitly specify a target database name.');
+  }
+
+  if (!process.argv.includes('--confirm-seed')) {
+    throw new Error(
+      `Blocked: explicit confirmation required to reset "${dbName}" on "${hostname}". Re-run with "--confirm-seed".`
+    );
+  }
+
+  return { mongoUri, hostname, dbName };
+}
+
 const places = [
   // MOUNTAINS
   { name: 'Spiti Valley', state: 'Himachal Pradesh', category: 'mountain', description: 'A cold desert mountain valley nestled high in the Himalayas, home to ancient monasteries and dramatic landscapes. Spiti sits at an average altitude of 4,270m, making it one of the highest inhabited regions in the world.', shortDescription: 'High-altitude cold desert with ancient monasteries', lat: 32.2461, lng: 78.0338, imageUrl: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800', photos: ['https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=400', 'https://images.unsplash.com/photo-1587135991058-8816b028691f?w=400'], popularActivities: ['Trekking', 'Monastery visits', 'Stargazing', 'Fossil hunting'], bestSeason: 'June – September', trending: true, wishlistCount: 2340 },
@@ -62,18 +114,41 @@ const places = [
 ];
 
 async function seed() {
+  let target;
   try {
-    await mongoose.connect(process.env.MONGO_URI);
-    console.log('Connected to MongoDB');
+    target = validateSeedSafety();
+  } catch (err) {
+    console.error(err.message);
+    process.exit(1);
+  }
+
+  try {
+    console.log(`Preparing to seed local database "${target.dbName}" on "${target.hostname}"...`);
+    await mongoose.connect(target.mongoUri);
+    const connectedDb = mongoose.connection.db.databaseName;
+    if (connectedDb !== target.dbName) {
+      throw new Error(`Blocked: connected database "${connectedDb}" does not match expected "${target.dbName}".`);
+    }
+    console.log(`Connected to local MongoDB (${connectedDb})`);
     await Place.deleteMany({});
     console.log('Cleared existing places');
     await Place.insertMany(places);
     console.log(`Seeded ${places.length} Indian places successfully!`);
+    await mongoose.disconnect();
     process.exit(0);
   } catch (err) {
-    console.error('Seed error:', err);
+    const safeMsg = (err && err.message ? err.message : String(err)).replace(
+      /mongodb(\+srv)?:\/\/[^@]+@/gi,
+      'mongodb$1://***@'
+    );
+    console.error('Seed error:', safeMsg);
+    if (mongoose.connection.readyState !== 0) {
+      await mongoose.disconnect().catch(() => {});
+    }
     process.exit(1);
   }
 }
 
-seed();
+if (require.main === module) {
+  seed();
+}
