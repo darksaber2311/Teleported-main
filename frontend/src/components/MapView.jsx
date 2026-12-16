@@ -24,7 +24,6 @@ export default function MapView({ selectedPlace, onMarkerClick, skipIntro }) {
       zoom: 2.5,
       minZoom: 2,
       maxZoom: 16,
-      attributionControl: false,
     });
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');

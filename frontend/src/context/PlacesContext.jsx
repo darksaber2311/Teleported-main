@@ -6,7 +6,7 @@ const PlacesContext = createContext();
 export const usePlaces = () => useContext(PlacesContext);
 
 export const PlacesProvider = ({ children }) => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, updateUser } = useAuth();
   const [wishlist,  setWishlist]  = useState([]);
   const [visited,   setVisited]   = useState([]);
   const [visiting,  setVisiting]  = useState(null);
@@ -25,12 +25,21 @@ export const PlacesProvider = ({ children }) => {
       setWishlist(data.wishlist  || []);
       setVisited(data.visited   || []);
       setVisiting(data.visiting || null);
+      if (data && data._id) {
+        updateUser({
+          id: data._id,
+          username: data.username,
+          email: data.email,
+          profilePic: data.profilePic || '',
+          darkMode: data.darkMode,
+        });
+      }
     } catch (err) {
       console.error('fetchProfile error', err);
     } finally {
       setLoading(false);
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, updateUser]);
 
   useEffect(() => { fetchProfile(); }, [fetchProfile]);
 

@@ -25,6 +25,8 @@ export default function Signup() {
   const p = form.password;
   const rules = {
     length: p.length >= 8,
+    uppercase: /[A-Z]/.test(p),
+    number: /[0-9]/.test(p),
     special: /[!@#$%^&*(),.?":{}|<>]/.test(p),
   };
 
@@ -35,13 +37,15 @@ export default function Signup() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const trimmedUsername = form.username.trim();
+    if (trimmedUsername.length < 3) return setError('Username must be at least 3 characters');
     if (!Object.values(rules).every(Boolean)) return setError('Please meet all password requirements');
     if (form.password !== form.confirm) return setError('Passwords do not match');
     try {
       setLoading(true);
       const { data } = await api.post('/auth/signup', {
-        username: form.username,
-        email: form.email,
+        username: trimmedUsername,
+        email: form.email.trim(),
         password: form.password,
       });
       login(data.token, data.user);
@@ -135,6 +139,8 @@ export default function Signup() {
               {form.password && (
                 <div className="password-rules">
                   <PasswordRule ok={rules.length} text="At least 8 characters" />
+                  <PasswordRule ok={rules.uppercase} text="One uppercase letter (A-Z)" />
+                  <PasswordRule ok={rules.number} text="One number (0-9)" />
                   <PasswordRule ok={rules.special} text="One special character (!@#$…)" />
                 </div>
               )}
