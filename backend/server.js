@@ -3,6 +3,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
+const connectDB = require('./db');
 
 const requiredEnvVars = ['MONGO_URI', 'JWT_SECRET'];
 const missingEnvVars = requiredEnvVars.filter((key) => !process.env[key] || !process.env[key].trim());
@@ -11,10 +12,16 @@ if (missingEnvVars.length > 0) {
   process.exit(1);
 }
 
+const sanitizeConnectionError = (err) =>
+  (err && err.message ? err.message : 'Database connection error').replace(
+    /mongodb(\+srv)?:\/\/[^@]+@/gi,
+    'mongodb$1://***@'
+  );
+
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
 
-// Trust Render/reverse-proxy headers so rate limiting uses the real client IP
+// Trust reverse-proxy headers so rate limiting uses the real client IP
 app.set('trust proxy', 1);
 app.use(helmet());
 
@@ -43,7 +50,27 @@ app.use(
 
 app.use(express.json({ limit: '10mb' })); // allow base64 images
 
-app.get('/api/health', (req, res) => {
+const ensureDbConnection = async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('Database connection error:', sanitizeConnectionError(err));
+    res.status(503).json({ message: 'Database temporarily unavailable' });
+  }
+};
+
+app.get('/api/health', async (req, res) => {
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error('Health check DB error:', sanitizeConnectionError(err));
+    return res.status(503).json({
+      status: 'error',
+      database: 'disconnected',
+    });
+  }
+
   const dbConnected = mongoose.connection.readyState === 1;
   if (!dbConnected) {
     return res.status(503).json({
@@ -57,9 +84,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.use('/api/auth', require('./routes/authRoutes'));
-app.use('/api/places', require('./routes/placeRoutes'));
-app.use('/api/user', require('./routes/userRoutes'));
+app.use('/api/auth', ensureDbConnection, require('./routes/authRoutes'));
+app.use('/api/places', ensureDbConnection, require('./routes/placeRoutes'));
+app.use('/api/user', ensureDbConnection, require('./routes/userRoutes'));
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });
@@ -88,15 +115,19 @@ const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await connectDB();
     console.log('MongoDB connected');
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`Server running on port ${PORT}`);
     });
   } catch (err) {
-    console.error('MongoDB error:', err);
+    console.error('MongoDB error:', sanitizeConnectionError(err));
     process.exit(1);
   }
 }
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;
