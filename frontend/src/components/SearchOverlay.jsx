@@ -9,7 +9,7 @@ const categoryEmoji = {
   island:'🏝️', wildlife:'🦁', food:'🍛', amusement:'🎡', city:'🌆',
 };
 
-export default function SearchOverlay({ onClose, onSelectPlace }) {
+export default function SearchOverlay({ onClose, onSelectPlace, isMapPage = false }) {
   const navigate = useNavigate();
   const [query, setQuery]           = useState('');
   const [suggestions, setSuggestions] = useState([]);
@@ -52,7 +52,7 @@ export default function SearchOverlay({ onClose, onSelectPlace }) {
 
   return (
     <motion.div
-      className="search-overlay-backdrop"
+      className={`search-overlay-backdrop${isMapPage ? ' search-overlay-backdrop--map' : ''}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

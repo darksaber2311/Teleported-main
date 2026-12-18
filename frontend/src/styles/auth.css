@@ -6,6 +6,29 @@
   overflow: hidden;
   display: flex;
   background: #070708;
+  color-scheme: dark;
+}
+
+/* Keep Obsidian auth tokens readable even when body.light-mode is active */
+body.light-mode .auth-page {
+  --bg-deep: #0a0a0b;
+  --bg-surface: #111113;
+  --bg-card: #18181c;
+  --bg-elevated: #1e1e24;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(232, 213, 183, 0.35);
+  --accent: #e8d5b7;
+  --accent-dark: #c8a96e;
+  --accent-rgb: 232, 213, 183;
+  --accent-light: #f5ede0;
+  --accent-contrast: #0a0a0b;
+  --green: #4ecca3;
+  --red: #ff6b81;
+  --text: #f0ede8;
+  --text-muted: #9a95a6;
+  --text-dim: #8a8496;
+  --text-faint: #6c6778;
+  --surface-input: rgba(255, 255, 255, 0.07);
 }
 
 /* LEFT — earth video panel */
@@ -229,29 +252,79 @@
   color: var(--text-faint, #3e3b47);
 }
 
+/* ─── INPUT WRAPPER & AUTH INPUT VISIBILITY ─── */
+.auth-page .form-input {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f5f2ed;
+  -webkit-text-fill-color: #f5f2ed;
+  caret-color: #e8d5b7;
+}
+
+.auth-page .form-input::placeholder {
+  color: #8a8496;
+  -webkit-text-fill-color: #8a8496;
+  opacity: 1;
+}
+
+.auth-page .form-input:hover {
+  border-color: rgba(232, 213, 183, 0.32);
+}
+
+.auth-page .form-input:focus {
+  border-color: rgba(232, 213, 183, 0.65);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(232, 213, 183, 0.16);
+}
+
+.auth-page input[type="password"]:not(:placeholder-shown) {
+  letter-spacing: 0.14em;
+}
+
+/* Chrome / Chromium autofill contrast override */
+.auth-page .form-input:-webkit-autofill,
+.auth-page .form-input:-webkit-autofill:hover,
+.auth-page .form-input:-webkit-autofill:focus,
+.auth-page .form-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #f5f2ed !important;
+  -webkit-box-shadow: 0 0 0 1000px #15151a inset !important;
+  box-shadow: 0 0 0 1000px #15151a inset !important;
+  border-color: rgba(232, 213, 183, 0.38) !important;
+  caret-color: #e8d5b7;
+  transition: background-color 9999s ease-out 0s;
+}
+
 /* ─── INPUT WRAPPER (password eye icon) ─── */
 .input-wrapper {
   position: relative;
 }
 
+.input-wrapper .form-input {
+  padding-right: 46px;
+}
+
 .input-wrapper .eye-btn {
   position: absolute;
-  right: 14px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: var(--text-dim, #5c5868);
+  color: #a6a0b2;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.05rem;
   transition: color 0.2s;
-  padding: 4px;
+  padding: 6px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
-.input-wrapper .eye-btn:hover {
+.input-wrapper .eye-btn:hover,
+.input-wrapper .eye-btn:focus-visible {
   color: var(--accent, #e8d5b7);
+  outline: none;
 }
 
 /* Submit button (full-width override on auth pages) */

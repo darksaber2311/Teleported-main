@@ -96,7 +96,7 @@ export default function Explore() {
                   <div className="explore-card-state">{place.state}</div>
                   <div className="explore-card-footer">
                     {place.bestSeason && (
-                      <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>🗓 {place.bestSeason}</span>
+                      <span className="explore-card-season">🗓 {place.bestSeason}</span>
                     )}
                     <button
                       className={`explore-wishlist-btn ${isWishlisted(place._id) ? 'active' : ''}`}

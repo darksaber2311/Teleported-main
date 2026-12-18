@@ -272,6 +272,17 @@
   border-color: var(--accent, #e8d5b7);
 }
 
+.nav-wishlist-badge {
+  font-size: 0.6rem;
+  background: var(--accent, #e8d5b7);
+  color: var(--accent-contrast, #0a0a0b);
+  border-radius: 999px;
+  padding: 1px 6px;
+  margin-left: 3px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+}
+
 /* ════════════════════════════════════════════════
    FLOATING CARD (Map popup)
    ════════════════════════════════════════════════ */
@@ -693,4 +704,271 @@
   font-size: 0.74rem;
   color: var(--text-muted, #8a8694);
   margin-top: 2px;
+}
+
+/* ════════════════════════════════════════════════
+   LIGHT MODE — NAVBAR & SEARCH OVERLAY
+   Content pages only; map page stays dark in both themes
+   ════════════════════════════════════════════════ */
+
+/* Preserve Dark Mode token values for map-page navbar & search overlay */
+body.light-mode .map-page .teleported-navbar,
+body.light-mode .teleported-navbar--map,
+body.light-mode .map-page .search-overlay-backdrop,
+body.light-mode .search-overlay-backdrop--map {
+  --bg-deep: #0a0a0b;
+  --bg-surface: #111113;
+  --bg-card: #18181c;
+  --bg-elevated: #1e1e24;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(232, 213, 183, 0.3);
+  --accent: #e8d5b7;
+  --accent-dark: #c8a96e;
+  --accent-rgb: 232, 213, 183;
+  --accent-light: #f5ede0;
+  --accent-contrast: #0a0a0b;
+  --text: #f0ede8;
+  --text-muted: #8a8694;
+  --text-faint: #3e3b47;
+  --text-dim: #5c5868;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.55);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb-hover: rgba(232, 213, 183, 0.2);
+}
+
+/* Content-page Light Mode navbar */
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-logo-text {
+  color: var(--accent);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-search-btn {
+  background: var(--surface-input);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-search-btn svg {
+  color: var(--text-dim);
+  transition: color 0.22s ease;
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-search-btn:hover,
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-search-btn:focus-visible {
+  background: var(--bg-card);
+  border-color: var(--border-hover);
+  color: var(--text);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  outline: none;
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-search-btn:hover svg,
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-search-btn:focus-visible svg {
+  color: var(--accent);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-action-btn {
+  color: var(--text-muted);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-action-btn:hover {
+  color: var(--accent-dark);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-action-btn.active {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.09);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-action-btn.active:hover {
+  color: var(--accent-dark);
+  background: rgba(var(--accent-rgb), 0.13);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-avatar {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: var(--shadow-xs);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-avatar:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-avatar-placeholder {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-dark);
+}
+
+body.light-mode .teleported-navbar:not(.teleported-navbar--map) .nav-avatar-placeholder:hover {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Content-page Light Mode Search Overlay */
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) {
+  background: rgba(246, 242, 234, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .search-overlay-panel {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .search-main-input {
+  background: var(--surface-input);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .search-main-input::placeholder {
+  color: var(--text-dim);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .search-main-input:focus {
+  background: var(--bg-card);
+  border-color: var(--border-hover);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .search-input-container:focus-within .search-icon-wrap {
+  color: var(--accent);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .search-close-btn {
+  background: var(--surface-input);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .search-close-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .suggestion-item:hover,
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .suggestion-item:active {
+  background: var(--bg-card);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-xs);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .suggestion-arrow {
+  color: var(--text-dim);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .suggestion-item:hover .suggestion-arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .suggestion-img-fallback {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .popular-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+body.light-mode .search-overlay-backdrop:not(.search-overlay-backdrop--map) .popular-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card);
+}
+
+/* ════════════════════════════════════════════════
+   LIGHT MODE — MAP DESTINATION POPUP (FloatingCard)
+   Keeps map tiles, markers, controls & navbar dark
+   ════════════════════════════════════════════════ */
+body.light-mode .floating-card {
+  background: rgba(255, 253, 249, 0.94);
+  border-color: rgba(26, 23, 20, 0.14);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+}
+
+body.light-mode .floating-card .fc-image-fallback {
+  border-bottom: 1px solid var(--border);
+}
+
+body.light-mode .floating-card .fc-name {
+  color: var(--text);
+}
+
+body.light-mode .floating-card .fc-state,
+body.light-mode .floating-card .fc-desc {
+  color: var(--text-muted);
+}
+
+body.light-mode .floating-card .fc-btn {
+  background: var(--surface-input);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+body.light-mode .floating-card .fc-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+body.light-mode .floating-card .fc-btn.active-wish {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-dark);
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+body.light-mode .floating-card .fc-btn.active-visit {
+  background: var(--green-bg);
+  color: var(--green);
+  border-color: rgba(22, 128, 92, 0.32);
+}
+
+body.light-mode .floating-card .fc-btn.active-visiting {
+  background: var(--purple-bg);
+  color: var(--purple);
+  border-color: rgba(107, 66, 184, 0.3);
+}
+
+body.light-mode .floating-card .fc-know-more {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+body.light-mode .floating-card .fc-know-more:hover {
+  background: var(--accent-hover);
+  color: var(--accent-contrast);
+  box-shadow: 0 5px 18px rgba(var(--accent-rgb), 0.28);
+}
+
+body.light-mode .floating-card .fc-close {
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid rgba(26, 23, 20, 0.14);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+
+body.light-mode .floating-card .fc-close:hover {
+  background: var(--bg-card);
+  border-color: var(--border-hover);
+  color: var(--accent-dark);
 }

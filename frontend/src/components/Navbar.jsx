@@ -20,12 +20,13 @@ export default function Navbar({ onSelectPlace }) {
   };
 
   const isActive = (path) => location.pathname === path;
+  const isMapPage = location.pathname === '/home';
 
   const initial = user?.username?.[0]?.toUpperCase() || '?';
 
   return (
     <>
-      <nav className="teleported-navbar">
+      <nav className={`teleported-navbar${isMapPage ? ' teleported-navbar--map' : ''}`}>
         {/* Logo */}
         <div className="nav-logo" onClick={() => navigate('/home')} style={{ cursor: 'pointer' }}>
           {/*<span className="nav-logo-icon">✈️</span> */}
@@ -50,7 +51,7 @@ export default function Navbar({ onSelectPlace }) {
             <FiHeart className="nav-icon" />
             Wishlist
             {wishlist.length > 0 && (
-              <span style={{ fontSize: '0.6rem', background: 'var(--accent)', color: '#0a0a0b', borderRadius: '999px', padding: '1px 6px', marginLeft: 3, fontFamily: 'DM Sans, sans-serif', fontWeight: 700 }}>
+              <span className="nav-wishlist-badge">
                 {wishlist.length}
               </span>
             )}
@@ -80,6 +81,7 @@ export default function Navbar({ onSelectPlace }) {
       <AnimatePresence>
         {searchOpen && (
           <SearchOverlay
+            isMapPage={isMapPage}
             onClose={() => setSearchOpen(false)}
             onSelectPlace={(place) => { if (onSelectPlace) onSelectPlace(place); }}
           />
